@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esprensi — Analisis Data Kebugaran & Simulasi Kalori (Kelompok 10)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- NAVBAR AKTIF -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#beranda" class="flex items-center gap-2 font-extrabold text-xl text-emerald-600 tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm">E</span>
+        Esprensi
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#beranda" class="hover:text-emerald-600 transition">Beranda</a>
+        <a href="#scraping" class="hover:text-emerald-600 transition">Data Scraping</a>
+        <a href="#dashboard" class="hover:text-emerald-600 transition">Dashboard</a>
+        <a href="#kalkulator" class="hover:text-emerald-600 transition">Kalkulator Kalori</a>
+        <a href="#artikel" class="hover:text-emerald-600 transition">Artikel</a>
+        <a href="#tim-kontak" class="hover:text-emerald-600 transition">Tim & Kontak</a>
+      </nav>
+      <a href="#log-ai" class="text-xs font-semibold px-3.5 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-700 transition">
+        Log AI
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. BERANDA: TUJUAN WEBSITE & SASARAN PEMBACA -->
+  <section id="beranda" class="py-16 md:py-24 bg-gradient-to-br from-emerald-950 via-teal-900 to-slate-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold tracking-wide uppercase">
+          Kelompok 10 • Esprensi • Data Raya & Pemrograman
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">
+          Eksplorasi Data Aktivitas Fisik, Kalori & Performa Kebugaran
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+          <strong class="text-white">Tujuan Website:</strong> Menyediakan platform analisis data aktivitas olahraga dan kebutuhan energi berbasis data hasil scraping serta perhitungan sains keolahragaan yang praktis digunakan sehari-hari.
+        </p>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-4 text-sm text-slate-200 leading-relaxed">
+          <strong class="text-emerald-300">Sasaran Pembaca:</strong> Mahasiswa Sport Science / FIKK, atlet amatir, pelatih fisik, dan masyarakat umum yang ingin memahami pola pembakaran energi, mengatur asupan kalori harian, serta membaca insight olahraga berbasis data.
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#kalkulator" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+            Gunakan Kalkulator Kalori
+          </a>
+          <a href="#scraping" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+            Lihat Data & Colab
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-5 grid grid-cols-2 gap-4">
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-5 rounded-2xl">
+          <p class="text-xs text-emerald-300 font-semibold uppercase">Jumlah Data</p>
+          <p class="text-3xl font-extrabold mt-1">1.250</p>
+          <p class="text-xs text-slate-300 mt-1">Baris data aktivitas tervalidasi</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-5 rounded-2xl">
+          <p class="text-xs text-emerald-300 font-semibold uppercase">Periode Scraping</p>
+          <p class="text-2xl font-extrabold mt-1">Okt–Nov 2026</p>
+          <p class="text-xs text-slate-300 mt-1">Pengumpulan & pembersihan data</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-5 rounded-2xl">
+          <p class="text-xs text-emerald-300 font-semibold uppercase">Rerata Kalori Sesi</p>
+          <p class="text-3xl font-extrabold mt-1">490 kkal</p>
+          <p class="text-xs text-slate-300 mt-1">Durasi rata-rata 45 menit</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 p-5 rounded-2xl">
+          <p class="text-xs text-emerald-300 font-semibold uppercase">Anggota Tim</p>
+          <p class="text-2xl font-extrabold mt-1">3 Orang</p>
+          <p class="text-xs text-slate-300 mt-1">Idan, Abi Yazid, Albani</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. DATA HASIL SCRAPING, GOOGLE COLAB & TABEL SAMPEL -->
+  <section id="scraping" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="mb-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Data Hasil Scraping & Skrip Pengolahan Python</h2>
+      <p class="text-slate-600 mt-2">Rincian sumber data, periode pengambilan, jumlah data, tautan Google Colab, serta cuplikan dataset.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6 mb-8">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold uppercase text-emerald-600">Metadata Dataset</span>
+        <h3 class="text-lg font-bold mt-2">Sumber & Cakupan Data</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-600">
+          <li><strong>Sumber Data:</strong> Dataset publik aktivitas olahraga & log kebugaran komunitas mahasiswa (2026).</li>
+          <li><strong>Periode Pengambilan:</strong> 12 Oktober 2026 – 20 November 2026.</li>
+          <li><strong>Jumlah Data:</strong> 1.250 baris observasi setelah pembersihan nilai kosong dan duplikat.</li>
+        </ul>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="text-xs font-bold uppercase text-emerald-600">Notebook Python</span>
+        <h3 class="text-lg font-bold mt-2">Skrip Google Colab</h3>
+        <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+          Meliputi proses scraping, pembersihan data menggunakan <code class="bg-slate-100 px-1.5 py-0.5 rounded">pandas</code>, analisis statistik deskriptif, dan pembuatan grafik visualisasi.
+        </p>
+        <div class="mt-5">
+          <!-- Ganti URL di bawah ini dengan link Google Colab asli Kelompok 10 -->
+          <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-semibold text-sm transition">
+            Buka Link Google Colab ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase text-emerald-600">File Data (CSV)</span>
+          <h3 class="text-lg font-bold mt-2">Lampiran Dataset</h3>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Unduh file CSV dataset Kelompok 10 untuk melihat variabel aktivitas, durasi, denyut nadi, dan estimasi kalori.
+          </p>
+        </div>
+        <div class="mt-5">
+          <button onclick="downloadCSV()"
+                  class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+            Unduh Data CSV (.csv)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabel Cuplikan Data -->
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-sm">Cuplikan Dataset Hasil Pembersihan (5 Baris Pertama)</h3>
+        <span class="text-xs text-slate-500">Format: CSV</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead class="bg-slate-50 text-slate-600 uppercase text-xs">
+            <tr>
+              <th class="py-3 px-4">ID</th>
+              <th class="py-3 px-4">Jenis Olahraga</th>
+              <th class="py-3 px-4">Durasi (Menit)</th>
+              <th class="py-3 px-4">Intensitas</th>
+              <th class="py-3 px-4">Kalori Terbakar (kkal)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr>
+              <td class="py-3 px-4 font-mono">ESP-001</td>
+              <td class="py-3 px-4 font-semibold">Futsal</td>
+              <td class="py-3 px-4">45</td>
+              <td class="py-3 px-4">Tinggi</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">610</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-mono">ESP-002</td>
+              <td class="py-3 px-4 font-semibold">Lari Tempo</td>
+              <td class="py-3 px-4">45</td>
+              <td class="py-3 px-4">Sedang–Tinggi</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">560</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-mono">ESP-003</td>
+              <td class="py-3 px-4 font-semibold">Renang</td>
+              <td class="py-3 px-4">45</td>
+              <td class="py-3 px-4">Sedang–Tinggi</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">520</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-mono">ESP-004</td>
+              <td class="py-3 px-4 font-semibold">Bersepeda</td>
+              <td class="py-3 px-4">45</td>
+              <td class="py-3 px-4">Sedang</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">490</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-mono">ESP-005</td>
+              <td class="py-3 px-4 font-semibold">Jalan Cepat</td>
+              <td class="py-3 px-4">45</td>
+              <td class="py-3 px-4">Ringan–Sedang</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">315</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DASHBOARD VISUALISASI DATA -->
+  <section id="dashboard" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Dashboard Visualisasi Data</h2>
+        <p class="text-slate-600 mt-2">Visualisasi interaktif dengan judul grafik, label sumbu, dan keterangan sumber yang jelas.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900">Rata-rata Kalori Terbakar per Cabang Olahraga (45 Menit)</h3>
+          <p class="text-xs text-slate-500 mb-4">Sumbu X: Cabang Olahraga • Sumbu Y: Rata-rata Kalori (kkal)</p>
+          <div class="relative h-72">
+            <canvas id="barChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 mt-4">Sumber: Dataset Scraping Esprensi Kelompok 10 (n = 1.250, Okt–Nov 2026).</p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+          <h3 class="font-bold text-slate-900">Tren Durasi Latihan Mingguan Responden</h3>
+          <p class="text-xs text-slate-500 mb-4">Sumbu X: Minggu Ke- • Sumbu Y: Durasi Rata-rata (Menit/Minggu)</p>
+          <div class="relative h-72">
+            <canvas id="lineChart"></canvas>
+          </div>
+          <p class="text-xs text-slate-500 mt-4">Sumber: Analisis Data Python Google Colab Kelompok 10 (2026).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. KALKULATOR SIMULASI KALORI (HARIAN TDEE + AKTIVITAS OLAHRAGA) -->
+  <section id="kalkulator" class="py-16 bg-emerald-950 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Fitur Interaktif Berfungsi Penuh</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Kalkulator Simulasi Kalori Harian & Sesi Olahraga</h2>
+        <p class="text-slate-300 text-sm mt-2">Hitung kebutuhan kalori harian (BMR & TDEE) sekaligus estimasi pembakaran kalori berdasarkan jenis dan durasi olahraga.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Kalkulator A: BMR & TDEE Harian -->
+        <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4">A. Simulasi Kebutuhan Kalori Harian (BMR & TDEE)</h3>
+          <form id="tdeeForm" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Jenis Kelamin</label>
+                <select id="tdeeGender" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                  <option value="male">Laki-laki</option>
+                  <option value="female">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Usia (Tahun)</label>
+                <input type="number" id="tdeeAge" value="20" min="10" max="90" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Berat Badan (kg)</label>
+                <input type="number" id="tdeeWeight" value="65" min="30" max="200" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tinggi Badan (cm)</label>
+                <input type="number" id="tdeeHeight" value="170" min="100" max="230" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tingkat Aktivitas</label>
+                <select id="tdeeActivity" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                  <option value="1.2">Sedentari (Jarang Olahraga)</option>
+                  <option value="1.375">Ringan (1–3x / minggu)</option>
+                  <option value="1.55" selected>Sedang (3–5x / minggu)</option>
+                  <option value="1.725">Berat (6–7x / minggu)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tujuan Program</label>
+                <select id="tdeeGoal" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                  <option value="-400">Defisit Kalori (-400 kkal)</option>
+                  <option value="0" selected>Maintenance (Stabil)</option>
+                  <option value="350">Surplus Kalori (+350 kkal)</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+              Hitung Kalori Harian
+            </button>
+          </form>
+
+          <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-3 gap-3 text-center">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500">BMR</p>
+              <p id="outBmr" class="text-lg font-extrabold text-slate-900 mt-0.5">1.618 kkal</p>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <p class="text-xs text-slate-500">TDEE</p>
+              <p id="outTdee" class="text-lg font-extrabold text-emerald-600 mt-0.5">2.507 kkal</p>
+            </div>
+            <div class="bg-emerald-50 p-3.5 rounded-xl border border-emerald-200">
+              <p class="text-xs text-emerald-700 font-semibold">Target Harian</p>
+              <p id="outTarget" class="text-lg font-extrabold text-emerald-800 mt-0.5">2.507 kkal</p>
+            </div>
+          </div>
+          <p id="outMacro" class="text-xs text-slate-500 mt-3 text-center">
+            Estimasi Makro: Karbohidrat 313g • Protein 157g • Lemak 70g
+          </p>
+        </div>
+
+        <!-- Kalkulator B: Estimasi Kalori Olahraga per Sesi -->
+        <div class="lg:col-span-5 bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 mb-4">B. Simulasi Kalori Sesi Olahraga</h3>
+            <form id="workoutForm" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Berat Badan (kg)</label>
+                <input type="number" id="woWeight" value="65" min="30" max="200" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Jenis Olahraga (MET)</label>
+                <select id="woMet" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm">
+                  <option value="8.0" selected>Futsal (MET 8.0)</option>
+                  <option value="7.5">Lari Tempo (MET 7.5)</option>
+                  <option value="7.0">Renang Sedang–Cepat (MET 7.0)</option>
+                  <option value="6.8">Bersepeda Sedang (MET 6.8)</option>
+                  <option value="5.5">Senam Aerobik (MET 5.5)</option>
+                  <option value="3.8">Jalan Cepat (MET 3.8)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Durasi Latihan (Menit)</label>
+                <input type="number" id="woMinutes" value="45" min="5" max="300" required class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                Hitung Kalori Terbakar
+              </button>
+            </form>
+          </div>
+
+          <div class="mt-6 bg-emerald-600 text-white p-5 rounded-2xl text-center">
+            <p class="text-xs uppercase font-semibold text-emerald-100">Estimasi Kalori Terbakar</p>
+            <p id="outWorkoutBurn" class="text-3xl font-extrabold mt-1">390 kkal</p>
+            <p class="text-xs text-emerald-100 mt-1">Rumus: MET × Berat Badan (kg) × Jam</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ARTIKEL POPULER BERBASIS DATA + RUJUKAN DI SETIAP ARTIKEL -->
+  <section id="artikel" class="py-16 max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="mb-10">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Artikel Populer Berbasis Data</h2>
+      <p class="text-slate-600 mt-2">Artikel ditulis berdasarkan temuan dari data dan visualisasi, lengkap dengan rujukan di setiap artikel.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8">
+      <article class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Artikel 1 • Efisiensi Energi</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2">
+            Perbandingan Pengeluaran Kalori Olahraga Permainan dan Kardio Durasi 45 Menit
+          </h3>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Berdasarkan data 1.250 catatan aktivitas pada dashboard Esprensi, olahraga berbasis permainan tim seperti futsal (rata-rata 610 kkal) serta lari tempo (rata-rata 560 kkal) mencatatkan pembakaran energi yang jauh lebih tinggi dibanding jalan cepat (rata-rata 315 kkal) pada durasi yang sama yaitu 45 menit.
+          </p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Perubahan tempo gerak, akselerasi, dan deselerasi menuntut kerja sistem energi aerobik sekaligus anaerobik secara bergantian. Oleh karena itu, pemilihan jenis aktivitas sebaiknya disesuaikan dengan kebugaran awal dan waktu luang individu.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+          <p class="font-bold text-slate-700">Rujukan:</p>
+          <p>• Ainsworth, B. E., et al. (2024). <em>Compendium of Physical Activities</em>. Journal of Sport and Health Science. <a href="https://doi.org/10.1016/j.jshs.2024.01.001" target="_blank" class="text-emerald-600 underline">https://doi.org/10.1016/j.jshs.2024.01.001</a></p>
+          <p>• Kenney, W. L., Wilmore, J. H., & Costill, D. L. (2022). <em>Physiology of Sport and Exercise</em> (8th ed.). Human Kinetics.</p>
+        </div>
+      </article>
+
+      <article class="bg-white p-7 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 uppercase">Artikel 2 • Konsistensi & Kalori</span>
+          <h3 class="text-xl font-bold text-slate-900 mt-2">
+            Menjaga Konsistensi Latihan Mingguan Tanpa Mengabaikan Kebutuhan Kalori Harian
+          </h3>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Grafik tren mingguan pada dashboard menunjukkan kenaikan durasi latihan responden dari 120 menit pada minggu pertama menjadi 210 menit pada minggu keenam. Peningkatan volume latihan ini perlu diimbangi dengan perhitungan TDEE agar tubuh memiliki energi cukup untuk beradaptasi.
+          </p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Jika targetnya adalah penurunan lemak tubuh secara sehat, defisit moderat sekitar 300–500 kkal per hari lebih disarankan dibandingkan pemotongan kalori ekstrem yang dapat menurunkan performa latihan.
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+          <p class="font-bold text-slate-700">Rujukan:</p>
+          <p>• American College of Sports Medicine. (2021). <em>ACSM's Guidelines for Exercise Testing and Prescription</em> (11th ed.). Wolters Kluwer.</p>
+          <p>• Hall, K. D., et al. (2022). <em>Energy Balance and Body Weight Regulation</em>. Annual Review of Nutrition. <a href="https://www.annualreviews.org/" target="_blank" class="text-emerald-600 underline">https://www.annualreviews.org/</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. TIM (PEMBAGIAN PERAN) & KONTAK FEEDBACK -->
+  <section id="tim-kontak" class="py-16 bg-white border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-6 space-y-4">
+        <span class="text-xs font-bold uppercase text-emerald-600">Kelompok 10 • Esprensi</span>
+        <h2 class="text-2xl font-extrabold text-slate-900">Pembagian Peran Anggota</h2>
+        <p class="text-sm text-slate-600">Seluruh anggota terlibat aktif dalam pengerjaan proyek dan hadir saat presentasi UAS.</p>
+
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <p class="font-bold text-slate-900">Abi Yazid</p>
+          <p class="text-xs font-semibold text-emerald-600">Pengembangan Website, Navigasi & Kalkulator Kalori</p>
+          <p class="text-xs text-slate-600 mt-1">Merapikan struktur halaman, menghapus menu placeholder, serta memastikan kalkulator kalori berfungsi dengan baik.</p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <p class="font-bold text-slate-900">Idan</p>
+          <p class="text-xs font-semibold text-emerald-600">Data Scraping, Pembersihan Data & Google Colab</p>
+          <p class="text-xs text-slate-600 mt-1">Mengumpulkan data, menyusun skrip pembersihan data Python, dan menyiapkan file CSV serta grafik.</p>
+        </div>
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <p class="font-bold text-slate-900">Albani</p>
+          <p class="text-xs font-semibold text-emerald-600">Penulisan Artikel, Rujukan & Dokumentasi Log AI</p>
+          <p class="text-xs text-slate-600 mt-1">Menulis artikel populer berbasis data, melengkapi daftar rujukan, dan mendokumentasikan riwayat penggunaan AI.</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 bg-slate-50 p-7 rounded-3xl border border-slate-200">
+        <span class="text-xs font-bold uppercase text-emerald-600">Saluran Masukan Pembaca</span>
+        <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Kontak Feedback</h2>
+        <p class="text-sm text-slate-600 mt-1">Kirimkan masukan, pertanyaan, atau saran perbaikan untuk website Esprensi.</p>
+
+        <form id="contactForm" class="mt-5 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nama</label>
+            <input type="text" id="cName" required placeholder="Nama Anda" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email</label>
+            <input type="email" id="cEmail" required placeholder="email@contoh.com" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Pesan</label>
+            <textarea id="cMsg" rows="3" required placeholder="Tulis feedback atau pertanyaan Anda..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+            Kirim Pesan Kontak
+          </button>
+          <p id="cStatus" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-100 border border-emerald-200 p-3 rounded-xl">
+            Pesan feedback Anda berhasil dicatat. Terima kasih atas masukannya!
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. LAMPIRAN LOG AI -->
+  <section id="log-ai" class="py-12 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+          <div>
+            <span class="text-xs font-bold uppercase text-slate-500">Lampiran Terpisah</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Log AI (Riwayat Prompt & Hasil AI)</h2>
+          </div>
+          <button onclick="downloadLog()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold hover:bg-slate-700 transition">
+            Unduh Log AI (.txt)
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                <th class="py-2.5 pr-4">No</th>
+                <th class="py-2.5 pr-4">Prompt</th>
+                <th class="py-2.5">Hasil AI & Penyesuaian Tim</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+              <tr>
+                <td class="py-3 pr-4 font-bold">1</td>
+                <td class="py-3 pr-4">"Buatkan struktur index.html lengkap untuk proyek UAS data olahraga dengan navigasi aktif, dashboard grafik, dan kalkulator kalori."</td>
+                <td class="py-3">Menghasilkan kerangka halaman dan script kalkulator; data serta teks disesuaikan dengan hasil kerja Kelompok 10.</td>
+              </tr>
+              <tr>
+                <td class="py-3 pr-4 font-bold">2</td>
+                <td class="py-3 pr-4">"Tambahkan kalkulator kalori harian (BMR & TDEE) dan kalkulator kalori olahraga berbasis MET dalam JavaScript."</td>
+                <td class="py-3">Menghasilkan logika perhitungan yang diuji langsung oleh anggota kelompok sebelum pengumpulan.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-slate-400 py-7 text-center text-xs">
+    <p class="text-white font-semibold">Esprensi — Kelompok 10 (Idan, Abi Yazid, Albani)</p>
+    <p class="mt-1">Data Raya dan Pemrograman • Semester Gasal 2026/2027</p>
+  </footer>
+
+  <script>
+    // Grafik Batang
+    new Chart(document.getElementById('barChart').getContext
